@@ -1,0 +1,306 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #333;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.header {
+  max-width: 1140px;
+  height: 55px;
+  margin: 0 auto;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: #5cb85c;
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.navigation {
+  display: flex;
+  gap: 20px;
+}
+
+.navigation a {
+  color: #555;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.banner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 45px 20px;
+  text-align: center;
+  background: #5cb85c;
+  color: white;
+  box-shadow: inset 0 8px 8px rgba(0, 0, 0, 0.15);
+}
+
+.banner h1 {
+  font-size: 42px;
+  text-decoration: underline;
+  margin-bottom: 8px;
+}
+
+.banner p {
+  font-size: 18px;
+}
+
+.main {
+  max-width: 740px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+.tags-section {
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.tags-section h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.popular-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  padding: 3px 12px;
+  color: #999;
+  font-size: 11px;
+}
+
+.article-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 18px;
+  margin-bottom: 15px;
+}
+
+.article-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.author-icon {
+  color: #5cb85c;
+  font-size: 16px;
+}
+
+.author-name {
+  color: #5cb85c;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.date {
+  color: #999;
+  font-size: 11px;
+}
+
+.like-button {
+  padding: 7px 12px;
+  color: #5cb85c;
+  background: white;
+  border: 1px solid #5cb85c;
+  border-radius: 5px;
+}
+
+.like-button:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.article-title {
+  font-size: 23px;
+  line-height: 1.3;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.article-description {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #999;
+  margin-bottom: 12px;
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.article-tags span {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 3px 12px;
+  color: #999;
+  font-size: 11px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.pagination button {
+  padding: 9px 13px;
+  border: 1px solid #5cb85c;
+  border-right: none;
+  background: white;
+  color: #5cb85c;
+}
+
+.pagination button:last-child {
+  border-right: 1px solid #5cb85c;
+}
+
+.pagination button.active {
+  background: #5cb85c;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .header {
+    height: 60px;
+  }
+
+  .banner h1 {
+    font-size: 30px;
+  }
+
+  .banner p {
+    font-size: 14px;
+  }
+
+  .article-title {
+    font-size: 19px;
+  }
+
+  .article-card {
+    padding: 13px;
+  }
+
+  .navigation {
+    gap: 10px;
+  }
+}
+
+
+.loading {
+  text-align: center;
+  padding: 30px;
+  color: #5cb85c;
+  font-size: 18px;
+}
+
+.error {
+  text-align: center;
+  padding: 20px;
+  color: #d9534f;
+  font-size: 16px;
+}
+
+.pagination button {
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pagination button:hover {
+  background: #5cb85c;
+  color: white;
+}
+
+
+.article-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  color: #5cb85c;
+}
+
+.article-page {
+  background: white;
+  padding: 30px;
+  border-radius: 5px;
+}
+
+.article-page h1 {
+  margin: 25px 0;
+  font-size: 32px;
+}
+
+.article-body {
+  margin-top: 30px;
+  line-height: 1.8;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.article-body img {
+  max-width: 100%;
+}
+
+.article-body pre {
+  overflow-x: auto;
+  padding: 15px;
+  background: #f3f3f3;
+}
+
+.article-body a {
+  color: #5cb85c;
+}
+
+.tag.selected {
+  background: #5cb85c;
+  color: white;
+  border-color: #5cb85c;
+}
+
+.clear-filter {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  color: #5cb85c;
+  cursor: pointer;
+}
