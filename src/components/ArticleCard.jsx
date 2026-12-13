@@ -1,4 +1,7 @@
 import { Link } from 'react-router-dom';
+import userIcon from '../icons/user.svg';
+import heartIcon from '../icons/heart.svg';
+
 
 function ArticleCard({ article }) {
   return (
@@ -7,8 +10,8 @@ function ArticleCard({ article }) {
         <div className="author">
           <img
             className="author-avatar"
-             src={article.author.image || '/icons/user.svg'}
-            alt=""
+            src={article.author.image || userIcon}
+            alt={`${article.author.username} avatar`}
             />
 
           <div>
@@ -23,7 +26,7 @@ function ArticleCard({ article }) {
         </div>
 
         <button className="like-button" disabled>
-          <img src="/icons/heart.svg" alt="" />
+          <img src={heartIcon} alt="Favorite" />
           {article.favoritesCount}
           </button>
       </div>

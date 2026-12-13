@@ -1,9 +1,10 @@
 import ArticleCard from '../components/ArticleCard';
-import Header from '../components/Header';
+import Layout from '../components/Layout';
 import { useEffect, useState } from 'react';
 import Banner from '../components/Banner';
 import { getArticles, getTags } from '../services/api';
 import PopularTags from '../components/PopularTags';
+import Pagination from '../components/Pagination';
 
 
 
@@ -61,9 +62,7 @@ function ArticlesList() {
 
 
   return (
-     <div className="app">
-      
-      <Header />
+     <Layout>
 
       <Banner />
 
@@ -99,23 +98,14 @@ function ArticlesList() {
         </section>
 
         {!loading && !error && totalPages > 1 && (
-          <div className="pagination">
-            {Array.from(
-              { length: totalPages },
-              (_, index) => index + 1,
-            ).map((number) => (
-              <button
-                key={number}
-                className={page === number ? 'active' : ''}
-                onClick={() => setPage(number)}
-              >
-                {number}
-              </button>
-            ))}
-          </div>
+          <Pagination
+             page={page}
+             totalPages={totalPages}
+             onPageChange={setPage}
+        />
         )}
       </main>
-    </div>
+    </Layout>
   );
 }
 

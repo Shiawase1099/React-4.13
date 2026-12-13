@@ -1,10 +1,12 @@
+import userIcon from '../icons/user.svg';
+import heartIcon from '../icons/heart.svg';
 import './ArticlePage.css';
-import Header from '../components/Header';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { getArticle } from '../services/api';
+import Layout from '../components/Layout';
 
 function ArticlePage() {
   const { slug } = useParams();
@@ -36,8 +38,7 @@ function ArticlePage() {
   if (!article) return <p>Статья не найдена.</p>;
 
   return (
-    <div className="app">
-      <Header />
+       <Layout>
 
       <main className="article-page">
         <section className="article-banner">
@@ -46,9 +47,9 @@ function ArticlePage() {
 
             <div className="author">
               <img
-                className="author-avatar"
-                src={article.author.image || 'src/icons/user.svg'}
-                alt=""
+                 className="author-avatar"
+                 src={article.author.image || userIcon}
+                 alt={`${article.author.username} avatar`}
               />
 
               <div>
@@ -91,13 +92,13 @@ function ArticlePage() {
             </div>
 
             <button className="like-button" disabled>
-              <img src="src/icons/heart.svg" alt="" />
+              <img src={heartIcon} alt="Favorite" />
               Favorite article
             </button>
           </div>
         </div>
       </main>
-    </div>
+    </Layout>
   );
 }
 
