@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { useNavigate, Link } from 'react-router-dom';
 import { loginUser } from '../services/api';
 import './AuthPage.css';
+import Button from '../components/Button';
 
 
 function LoginPage() {
@@ -26,24 +27,33 @@ function LoginPage() {
 
       navigate('/');
     } catch (error) {
-      const serverErrors = error.errors;
+  const serverErrors = error.errors;
 
-      if (serverErrors) {
-        Object.entries(serverErrors).forEach(([field, messages]) => {
-          setError(field, {
-            type: 'server',
-            message: Array.isArray(messages)
-              ? messages.join(', ')
-              : String(messages),
-          });
+  if (serverErrors) {
+    Object.entries(serverErrors).forEach(([field, messages]) => {
+      const message = Array.isArray(messages)
+        ? messages.join(', ')
+        : String(messages);
+
+      if (field === 'email' || field === 'password') {
+        setError(field, {
+          type: 'server',
+          message,
         });
       } else {
         setError('root', {
           type: 'server',
-          message: 'Не удалось войти. Проверьте данные.',
+          message,
         });
       }
+    });
+  } else {
+    setError('root', {
+      type: 'server',
+      message: error.message || 'Не удалось войти. Проверьте данные.',
+      });
     }
+   }
   };
 
   
@@ -78,9 +88,9 @@ return (
 
         <p className="error">{errors.root?.message}</p>
 
-        <button className="auth-button" type="submit">
-          Sign In
-        </button>
+        <Button type="submit" className="auth-button">
+              Sign In
+        </Button>
       </form>
 
       <p className="auth-link">

@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { useNavigate, Link } from 'react-router-dom';
 import { registerUser } from '../services/api';
 import './AuthPage.css';
+import Button from '../components/Button';
 
 
 function RegisterPage() {
@@ -31,24 +32,37 @@ const {
       navigate('/');
     } 
      catch (error) {
-      const serverErrors = error.errors;
+  const serverErrors = error.errors;
 
-      if (serverErrors) {
-        Object.entries(serverErrors).forEach(([field, messages]) => {
-          setError(field, {
-            type: 'server',
-            message: Array.isArray(messages)
-              ? messages.join(', ')
-              : String(messages),
-          });
+  if (serverErrors) {
+    Object.entries(serverErrors).forEach(([field, messages]) => {
+      const message = Array.isArray(messages)
+        ? messages.join(', ')
+        : String(messages);
+
+      if (
+        field === 'username' ||
+        field === 'email' ||
+        field === 'password'
+      ) {
+        setError(field, {
+          type: 'server',
+          message,
         });
       } else {
         setError('root', {
           type: 'server',
-          message: 'Ошибка регистрации. Попробуйте ещё раз.',
+          message,
         });
       }
+    });
+  } else {
+    setError('root', {
+      type: 'server',
+      message: error.message || 'Ошибка регистрации. Попробуйте ещё раз.',
+    });
     }
+   }
   };
 
   
@@ -119,9 +133,9 @@ return (
 
         <p className="error">{errors.root?.message}</p>
 
-        <button className="auth-button" type="submit">
-          Sign Up
-        </button>
+        <Button type="submit" className="auth-button">
+              Sign Up
+        </Button>
       </form>
 
       <p className="auth-link">

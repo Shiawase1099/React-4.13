@@ -1,5 +1,8 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-
+import PrivateRoute from './components/PrivateRoute';
+import Layout from './components/Layout';
+import NewArticlePage from './pages/NewArticlePage';
+import EditArticlePage from './pages/EditArticlePage';
 import ArticlesList from './pages/ArticlesList';
 import ArticlePage from './pages/ArticlePage';
 import LoginPage from './pages/LoginPage';
@@ -11,14 +14,20 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<ArticlesList />} />
-        <Route path="/articles" element={<ArticlesList />} />
-        <Route path="/articles/:slug" element={<ArticlePage />} />
+        <Route element={<Layout />}>
+           <Route path="/" element={<ArticlesList />} />
+           <Route path="/articles" element={<ArticlesList />} />
+           <Route path="/articles/:slug" element={<ArticlePage />} />
 
-        <Route path="/sign-in" element={<LoginPage />} />
-        <Route path="/sign-up" element={<RegisterPage />} />
-        <Route path="/settings" element={<SettingsPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
+           <Route path="/sign-in" element={<LoginPage />} />
+           <Route path="/sign-up" element={<RegisterPage />} />
+           <Route path="/settings" element={<SettingsPage />} />
+           <Route path="/profile" element={<ProfilePage />} />
+           <Route element={<PrivateRoute />}>
+           <Route path="/new-article" element={<NewArticlePage />} />
+           <Route path="/articles/:slug/edit" element={<EditArticlePage />} />
+          </Route>
+        </Route>
       </Routes>
     </BrowserRouter>
   );

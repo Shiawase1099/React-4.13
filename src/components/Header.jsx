@@ -41,10 +41,12 @@ function Header() {
       <nav className="navigation">
         <Link to="/">Home</Link>
 
-        <Link to="/editor" className="navigation-link">
-           <img src={editIcon} alt="" />
-            New Post
-          </Link>
+        {user && (
+                <Link to="/new-article" className="navigation-link">
+                <img src={editIcon} alt="" />
+                     New Post
+                </Link>
+                 )}
 
         {user ? (
           <>
@@ -54,8 +56,12 @@ function Header() {
             </Link>
 
             <Link to="/profile" className="navigation-link">
-               <img src={userIcon} alt="" />
-               {user.username}
+               <img
+                 className="header-avatar"
+                 src={user.image || userIcon}
+                 alt="Avatar"
+                 />
+                {user.username}
             </Link>
             <button onClick={handleLogout}>Log Out</button>
           </>

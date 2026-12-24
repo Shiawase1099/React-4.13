@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import userIcon from '../icons/user.svg';
 import heartIcon from '../icons/heart.svg';
+import Tag from './Tag';
 
 
 function ArticleCard({ article }) {
@@ -42,9 +43,9 @@ function ArticleCard({ article }) {
       </p>
 
       <div className="article-tags">
-        {article.tagList.map((tag) => (
-          <span key={tag}>{tag}</span>
-        ))}
+             {article.tagList.map((tag) => (
+             <Tag key={tag}>{tag}</Tag>
+         ))}
       </div>
     </article>
   );

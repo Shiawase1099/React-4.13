@@ -1,5 +1,4 @@
 import ArticleCard from '../components/ArticleCard';
-import Layout from '../components/Layout';
 import { useEffect, useState } from 'react';
 import Banner from '../components/Banner';
 import { getArticles, getTags } from '../services/api';
@@ -62,50 +61,49 @@ function ArticlesList() {
 
 
   return (
-     <Layout>
+  <>
+    <Banner />
 
-      <Banner />
+    <main className="main">
+      <PopularTags
+        tags={tags}
+        tagsLoading={tagsLoading}
+        selectedTag={selectedTag}
+        onTagClick={(tag) => {
+          setSelectedTag(tag);
+          setPage(1);
+        }}
+        onClear={() => {
+          setSelectedTag('');
+          setPage(1);
+        }}
+      />
 
-      <main className="main">
-        <PopularTags
-       tags={tags}
-       tagsLoading={tagsLoading}
-       selectedTag={selectedTag}
-       onTagClick={(tag) => {
-           setSelectedTag(tag);
-           setPage(1);
-           }}
-       onClear={() => {
-           setSelectedTag('');
-           setPage(1);
-          }}
-/>
+      <section className="articles">
+        {loading && <p className="loading">Loading articles...</p>}
 
-        <section className="articles">
-          {loading && <p className="loading">Loading articles...</p>}
+        {error && <p className="error">{error}</p>}
 
-          {error && <p className="error">{error}</p>}
-
-          {!loading && !error && articles.length === 0 && (
-            <p>Статей пока нет.</p>
-          )}
-
-          {!loading &&
-            !error &&
-            articles.map((article) => (
-  <ArticleCard key={article.slug} article={article} />
-            ))  }
-        </section>
-
-        {!loading && !error && totalPages > 1 && (
-          <Pagination
-             page={page}
-             totalPages={totalPages}
-             onPageChange={setPage}
-        />
+        {!loading && !error && articles.length === 0 && (
+          <p>Статей пока нет.</p>
         )}
-      </main>
-    </Layout>
+
+        {!loading &&
+          !error &&
+          articles.map((article) => (
+            <ArticleCard key={article.slug} article={article} />
+          ))}
+      </section>
+
+      {!loading && !error && totalPages > 1 && (
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          onPageChange={setPage}
+        />
+      )}
+    </main>
+  </>
   );
 }
 

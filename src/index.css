@@ -11,9 +11,18 @@ body {
   color: #333;
 }
 
-button {
-  font-family: inherit;
+.button {
+  padding: 10px 22px;
+  background-color: #5cb85c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
   cursor: pointer;
+}
+
+.button:hover {
+  background-color: #449d44;
 }
 
 .header {
@@ -24,6 +33,13 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.header-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .logo {
@@ -113,6 +129,19 @@ button {
 .tags-section h3 {
   font-size: 15px;
   margin-bottom: 10px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 8px;
+  margin: 3px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  color: #999;
+  font-size: 12px;
+  background: none;
+ cursor: pointer;
+ font-family: inherit;
 }
 
 .popular-tags {

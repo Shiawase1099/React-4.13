@@ -1,3 +1,5 @@
+import Tag from './Tag';
+
 function PopularTags({
   tags,
   tagsLoading,
@@ -14,13 +16,13 @@ function PopularTags({
 
         {!tagsLoading &&
           tags.slice(0, 10).map((tag) => (
-            <button
-              className={`tag ${selectedTag === tag ? 'selected' : ''}`}
-              key={tag}
-              onClick={() => onTagClick(tag)}
+              <Tag
+                key={tag}
+                onClick={() => onTagClick(tag)}
+                className={selectedTag === tag ? 'selected' : ''}
             >
-              {tag}
-            </button>
+                   {tag}
+              </Tag>
           ))}
       </div>
 

@@ -93,6 +93,71 @@
   cursor: not-allowed;
 }
 
+.article-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.edit-button,
+.delete-button {
+  padding: 7px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.edit-button {
+  background: white;
+  color: #555;
+  border: 1px solid #ccc;
+}
+
+.delete-button {
+  background: #fff;
+  color: #d9534f;
+  border: 1px solid #d9534f;
+}
+
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+
+.confirm-modal {
+  width: 90%;
+  max-width: 400px;
+  padding: 25px;
+  background: white;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.confirm-modal h2 {
+  margin-top: 0;
+  color: #333;
+}
+
+.confirm-modal p {
+  color: #777;
+  margin-bottom: 20px;
+}
+
+.confirm-modal button {
+  margin: 5px;
+}
+
 @media (max-width: 600px) {
   .article-banner {
     padding: 30px 20px;
@@ -106,3 +171,4 @@
     flex-wrap: wrap;
   }
 }
+

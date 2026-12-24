@@ -1,7 +1,7 @@
 
 const API_URL = 'https://realworld.habsida.net/api';
 
-export const getArticles = async (page = 1, tag = '') => {
+export const getArticles = async (page = 1, tag = '', author = '') => {
   const limit = 10;
   const offset = (page - 1) * limit;
 
@@ -11,13 +11,18 @@ export const getArticles = async (page = 1, tag = '') => {
     url += `&tag=${encodeURIComponent(tag)}`;
   }
 
+  if (author) {
+    url += `&author=${encodeURIComponent(author)}`;
+  }
+
   const response = await fetch(url);
+  const data = await response.json();
 
   if (!response.ok) {
     throw new Error('Не удалось загрузить статьи');
   }
 
-  return response.json();
+  return data;
 };
 
 export const getArticle = async (slug) => {
@@ -119,3 +124,53 @@ export const updateUser = async (user, token) => {
   return data;
 };
 
+export const createArticle = async (article, token) => {
+  const response = await fetch(`${API_URL}/articles`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Token ${token}`,
+    },
+    body: JSON.stringify({ article }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw data;
+  }
+
+  return data;
+};
+
+export const updateArticle = async (slug, article, token) => {
+  const response = await fetch(`${API_URL}/articles/${slug}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Token ${token}`,
+    },
+    body: JSON.stringify({ article }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw data;
+  }
+
+  return data;
+};
+
+export const deleteArticle = async (slug, token) => {
+  const response = await fetch(`${API_URL}/articles/${slug}`, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Token ${token}`,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error('Не удалось удалить статью');
+  }
+};
