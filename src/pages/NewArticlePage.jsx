@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import ArticleForm from '../components/ArticleForm';
+import ArticleForm from '../components/article/ArticleForm';
 import { createArticle } from '../services/api';
 
 function NewArticlePage() {

@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import PrivateRoute from './components/PrivateRoute';
-import Layout from './components/Layout';
+import PrivateRoute from './components/shared/PrivateRoute';
+import Layout from './components/layout/Layout';
 import NewArticlePage from './pages/NewArticlePage';
 import EditArticlePage from './pages/EditArticlePage';
 import ArticlesList from './pages/ArticlesList';

@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { getCurrentUser, getArticles } from '../services/api';
-import ArticleCard from '../components/ArticleCard';
-import Pagination from '../components/Pagination';
+import ArticleCard from '../components/article/ArticleCard';
+import Pagination from '../components/shared/Pagination';
 
 import './ProfilePage.css';
 import userIcon from '../icons/user.svg';

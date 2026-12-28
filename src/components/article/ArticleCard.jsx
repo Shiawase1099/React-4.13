@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import userIcon from '../icons/user.svg';
-import heartIcon from '../icons/heart.svg';
-import Tag from './Tag';
+import userIcon from '../../icons/user.svg';
+import heartIcon from '../../icons/heart.svg';
+import Tag from '../tags/Tag';
 
 
 function ArticleCard({ article }) {

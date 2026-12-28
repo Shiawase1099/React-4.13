@@ -1,10 +1,10 @@
 
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { getCurrentUser } from '../services/api';
-import editIcon from '../icons/edit.svg';
-import settingsIcon from '../icons/settings.svg';
-import userIcon from '../icons/user.svg';
+import { getCurrentUser } from '../../services/api';
+import editIcon from '../../icons/edit.svg';
+import settingsIcon from '../../icons/settings.svg';
+import userIcon from '../../icons/user.svg';
 
 
 function Header() {

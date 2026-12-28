@@ -1,6 +1,6 @@
 import { useForm } from 'react-hook-form';
-import Button from './Button';
-import './ArticleForm.css';
+import Button from '../shared/Button';
+import '../article/articleForm.css';
 
 function ArticleForm({ onSubmit, initialValues = {} }) {
   const {

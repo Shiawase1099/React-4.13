@@ -1,9 +1,9 @@
-import ArticleCard from '../components/ArticleCard';
+import ArticleCard from '../components/article/ArticleCard';
 import { useEffect, useState } from 'react';
-import Banner from '../components/Banner';
+import Banner from '../components/layout/Banner';
 import { getArticles, getTags } from '../services/api';
-import PopularTags from '../components/PopularTags';
-import Pagination from '../components/Pagination';
+import PopularTags from '../components/tags/PopularTags';
+import Pagination from '../components/shared/Pagination';
 
 
 

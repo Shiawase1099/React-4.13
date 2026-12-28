@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { useNavigate, Link } from 'react-router-dom';
 import { registerUser } from '../services/api';
 import './AuthPage.css';
-import Button from '../components/Button';
+import Button from '../components/shared/Button';
 
 
 function RegisterPage() {

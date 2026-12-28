@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { updateUser, getCurrentUser } from '../services/api';
 import './AuthPage.css';
-import Button from '../components/Button';
+import Button from '../components/shared/Button';
 
 function SettingsPage() {
   const navigate = useNavigate();
