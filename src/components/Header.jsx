@@ -11,26 +11,36 @@ function Header() {
   const [user, setUser] = useState(null);
   const navigate = useNavigate();
 
-  useEffect(() => {
+useEffect(() => {
+  const loadUser = () => {
     const token = localStorage.getItem('token');
 
     if (token) {
       getCurrentUser(token)
-        .then((data) => {
-          setUser(data.user);
-        })
+        .then((data) => setUser(data.user))
         .catch(() => {
           localStorage.removeItem('token');
           setUser(null);
         });
+    } else {
+      setUser(null);
     }
-  }, []);
-
-  const handleLogout = () => {
-    localStorage.removeItem('token');
-    setUser(null);
-    navigate('/');
   };
+
+  loadUser();
+
+  window.addEventListener('authChanged', loadUser);
+
+  return () => {
+    window.removeEventListener('authChanged', loadUser);
+  };
+}, []);
+
+const handleLogout = () => {
+  localStorage.removeItem('token');
+  window.dispatchEvent(new Event('authChanged'));
+  navigate('/');
+};
 
   return (
     <header className="header">

@@ -9,12 +9,14 @@ import {
   getArticle,
   getCurrentUser,
   deleteArticle,
+  favoriteArticle,
+  unfavoriteArticle,
 } from '../services/api';
 
 function ArticlePage() {
   const { slug } = useParams();
   const navigate = useNavigate();
-
+  const [favoriting, setFavoriting] = useState(false);
   const [article, setArticle] = useState(null);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -35,6 +37,31 @@ function ArticlePage() {
         .catch(() => setUser(null));
     }
   }, [slug]);
+
+  const handleFavorite = async () => {
+  const token = localStorage.getItem('token');
+
+  if (!token) {
+    navigate('/sign-in');
+    return;
+  }
+
+  if (favoriting) return;
+
+  setFavoriting(true);
+
+  try {
+    const data = article.favorited
+      ? await unfavoriteArticle(slug, token)
+      : await favoriteArticle(slug, token);
+
+    setArticle(data.article);
+  } catch {
+    setError('Не удалось изменить лайк');
+  } finally {
+    setFavoriting(false);
+  }
+ };
 
   const handleDelete = async () => {
     const token = localStorage.getItem('token');
@@ -74,21 +101,6 @@ function ArticlePage() {
               </span>
             </div>
           </div>
-
-          {isAuthor && (
-            <div className="article-actions">
-              <Link to={`/articles/${slug}/edit`} className="edit-button">
-                Edit
-              </Link>
-
-              <button
-                className="delete-button"
-                onClick={() => setShowModal(true)}
-              >
-                Delete
-              </button>
-            </div>
-          )}
         </div>
       </section>
 
@@ -106,26 +118,47 @@ function ArticlePage() {
         </div>
 
         <div className="article-footer">
-          <div className="author">
-            <img
-              className="author-avatar"
-              src={article.author.image || userIcon}
-              alt="Avatar"
-            />
+      <div className="author">
+    <img
+      className="author-avatar"
+      src={article.author.image || userIcon}
+      alt="Avatar"
+    />
 
-            <div>
-              <p className="author-name">{article.author.username}</p>
-              <span className="date">
-                {new Date(article.createdAt).toLocaleDateString('ru-RU')}
-              </span>
-            </div>
-          </div>
+    <div>
+      <p className="author-name">{article.author.username}</p>
+      <span className="date">
+        {new Date(article.createdAt).toLocaleDateString('ru-RU')}
+      </span>
+    </div>
+  </div>
 
-          <button className="like-button" disabled>
-            <img src={heartIcon} alt="Favorite" />
-            Favorite article
-          </button>
-        </div>
+  {isAuthor ? (
+    <div className="article-actions">
+      <Link to={`/articles/${slug}/edit`} className="edit-button">
+        Edit
+      </Link>
+
+      <button
+        className="delete-button"
+        onClick={() => setShowModal(true)}
+      >
+        Delete
+      </button>
+    </div>
+  ) : (
+    <button
+       className="like-button"
+       onClick={handleFavorite}
+       disabled={favoriting}
+>
+    <img src={heartIcon} alt="Favorite" />
+      {article.favorited ? 'Unfavorite article' : 'Favorite article'}
+      {' '}
+      {article.favoritesCount}
+    </button>
+  )}
+       </div>
       </div>
 
       {showModal && (

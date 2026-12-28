@@ -28,6 +28,7 @@ const {
       });
 
       localStorage.setItem('token', response.user.token);
+      window.dispatchEvent(new Event('authChanged'));
 
       navigate('/');
     } 
